@@ -3,29 +3,31 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
-import { Hero } from './components/Hero';
-import { PhilosophyModal } from './components/PhilosophyModal';
-import { FACTIONS } from './data/philosophyData';
+import React, { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { Hero } from "./components/Hero";
+import { PhilosophyModal } from "./components/PhilosophyModal";
+import { FACTIONS } from "./data/philosophyData";
 
 export default function App() {
-  const [selectedFaction, setSelectedFaction] = useState<'idealism' | 'materialism' | null>(null);
+  const [selectedFaction, setSelectedFaction] = useState<
+    "idealism" | "materialism" | null
+  >(null);
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] text-zinc-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
       {/* Hero Section */}
-      <Hero 
-        onSelectFaction={(faction) => setSelectedFaction(faction)} 
-        selectedFaction={selectedFaction} 
+      <Hero
+        onSelectFaction={(faction) => setSelectedFaction(faction)}
+        selectedFaction={selectedFaction}
       />
 
       {/* Philosophy Modal (Unified Flow) */}
       <AnimatePresence>
         {selectedFaction && (
-          <PhilosophyModal 
-            faction={FACTIONS[selectedFaction]} 
-            onClose={() => setSelectedFaction(null)} 
+          <PhilosophyModal
+            faction={FACTIONS[selectedFaction]}
+            onClose={() => setSelectedFaction(null)}
           />
         )}
       </AnimatePresence>
@@ -38,7 +40,8 @@ export default function App() {
             <div className="w-12 h-12 rounded-full border-2 border-zinc-900 bg-zinc-900" />
           </div>
           <p className="text-zinc-400 text-[10px] uppercase tracking-[0.5em] font-black">
-            &copy; 2026 Philosophy Duel &bull; Materialism vs Idealism &bull; Educational Project
+            &copy; 2026 Chu De 11 &bull; Vat chat va y thuc &bull; Triet hoc Mac
+            - Lenin
           </p>
         </div>
       </footer>
