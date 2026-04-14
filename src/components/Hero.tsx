@@ -70,7 +70,6 @@ export const Hero: React.FC<HeroProps> = ({
             TRIẾT HỌC MÁC - LÊNIN
           </span>
         </div>
-
         <h1 className="text-4xl md:text-5xl lg:text-7xl font-black leading-[1.08] tracking-tight mb-10 text-zinc-900 uppercase font-display">
           <span className="text-zinc-500">Chủ đề #11</span>
           <br className="hidden lg:block" />

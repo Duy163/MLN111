@@ -2,7 +2,7 @@ import { Faction } from "../types";
 
 const SOURCE_DOC_URL = "/assets/tailieu.pdf";
 
-export const FACTIONS: Record<string, Faction> = {
+export const FACTIONS: Record<"idealism" | "materialism", Faction> = {
   idealism: {
     id: "idealism",
     name: "Chủ nghĩa Duy tâm (CNDT)",
