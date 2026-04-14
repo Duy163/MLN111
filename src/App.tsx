@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'framer-motion';
 import { Hero } from './components/Hero';
 import { PhilosophyModal } from './components/PhilosophyModal';
 import { FACTIONS } from './data/philosophyData';

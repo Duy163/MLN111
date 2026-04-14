@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectFaction, selectedFaction }) 
           </span>
         </div>
         
-        <h1 className="text-4xl md:text-5xl lg:text-7xl font-black leading-[1.1] tracking-tight mb-12 text-zinc-900 uppercase font-display">
+        <h1 className="text-3xl md:text-4xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-12 text-zinc-900 uppercase font-display">
           Một người theo <span className="text-indigo-600">chủ nghĩa duy tâm</span> <br className="hidden lg:block" /> 
           và một người theo <span className="text-orange-700">chủ nghĩa duy vật</span> gặp nhau? 
           <br />
