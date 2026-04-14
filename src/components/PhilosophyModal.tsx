@@ -10,11 +10,9 @@ interface PhilosophyModalProps {
 
 export const PhilosophyModal: React.FC<PhilosophyModalProps> = ({ faction, onClose }) => {
   const [selectedNode, setSelectedNode] = useState<PhilosophyNode | null>(null);
-  const [showDocument, setShowDocument] = useState(false);
 
   const handleBackToNodes = () => {
     setSelectedNode(null);
-    setShowDocument(false);
   };
 
   return (
@@ -30,9 +28,7 @@ export const PhilosophyModal: React.FC<PhilosophyModalProps> = ({ faction, onClo
         animate={{ scale: 1, y: 0, opacity: 1 }}
         exit={{ scale: 0.9, y: 40, opacity: 0 }}
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
-        className={`relative w-full overflow-hidden bg-white rounded-[3rem] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.3)] transition-all duration-700 ease-[0.16, 1, 0.3, 1] ${
-          selectedNode ? 'max-w-6xl h-[90vh]' : 'max-w-5xl'
-        }`}
+        className="relative w-full max-w-5xl h-[85vh] overflow-hidden bg-white rounded-[3rem] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.3)] transition-all duration-700 ease-[0.16, 1, 0.3, 1]"
         onClick={e => e.stopPropagation()}
       >
         {/* Header Accent */}
@@ -110,65 +106,36 @@ export const PhilosophyModal: React.FC<PhilosophyModalProps> = ({ faction, onClo
                   <div className="w-32" /> {/* Spacer */}
                 </div>
 
-                <div className="flex-1 flex overflow-hidden">
-                  {/* Quote Side */}
-                  <div className={`flex-1 p-12 md:p-20 overflow-y-auto transition-all duration-700 ${showDocument ? 'hidden md:block md:max-w-md border-r border-zinc-100' : 'w-full'}`}>
+                <div className="flex-1 flex flex-col items-center justify-center p-12 md:p-20 overflow-y-auto">
+                  <div className="max-w-3xl w-full text-center">
                     <div className="mb-12">
                       <span className={`inline-block px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-[0.3em] mb-4 ${faction.bgColor} ${faction.color}`}>
                         Chi tiết quan điểm
                       </span>
-                      <h3 className="text-4xl font-black text-zinc-900 uppercase tracking-tighter font-display leading-none">{selectedNode.title}</h3>
+                      <h3 className="text-4xl md:text-5xl font-black text-zinc-900 uppercase tracking-tighter font-display leading-none">{selectedNode.title}</h3>
                     </div>
 
                     <div className="relative mb-16">
-                      <Quote className="absolute -top-10 -left-10 w-24 h-24 text-zinc-50 opacity-10 -z-10" />
-                      <p className="text-2xl md:text-3xl leading-relaxed text-zinc-800 font-serif italic">
+                      <Quote className="absolute -top-10 left-1/2 -translate-x-1/2 w-24 h-24 text-zinc-50 opacity-10 -z-10" />
+                      <p className="text-2xl md:text-4xl leading-relaxed text-zinc-800 font-serif italic">
                         "{selectedNode.quote}"
                       </p>
                     </div>
 
-                    <div className="flex flex-col gap-4">
-                      {!showDocument && (
-                        <button 
-                          onClick={() => setShowDocument(true)}
-                          className="flex items-center justify-center gap-3 w-full py-5 bg-zinc-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:bg-zinc-800 transition-all shadow-xl"
-                        >
-                          <FileText className="w-4 h-4" />
-                          Xem tài liệu gốc (Trang {selectedNode.pageNumber})
-                        </button>
-                      )}
+                    <div className="flex flex-col items-center gap-8">
+                      <div className="flex items-center gap-3 text-zinc-400 font-black text-[10px] uppercase tracking-[0.4em]">
+                        <FileText className="w-4 h-4" />
+                        Trích tài liệu trang {selectedNode.pageNumber}
+                      </div>
+                      
                       <button 
                         onClick={handleBackToNodes}
-                        className="flex items-center justify-center gap-3 w-full py-5 border-2 border-zinc-100 text-zinc-400 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:border-zinc-200 hover:text-zinc-900 transition-all"
+                        className={`px-12 py-5 ${faction.accentColor} text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:shadow-2xl transition-all active:scale-95`}
                       >
-                        Đóng chi tiết
+                        Đã hiểu
                       </button>
                     </div>
                   </div>
-
-                  {/* Document Side */}
-                  <AnimatePresence>
-                    {showDocument && (
-                      <motion.div 
-                        initial={{ opacity: 0, x: 50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: 50 }}
-                        className="flex-[2] bg-zinc-100 relative"
-                      >
-                        <button 
-                          onClick={() => setShowDocument(false)}
-                          className="absolute top-6 right-6 p-2 bg-white/80 backdrop-blur shadow-lg rounded-full text-zinc-500 hover:text-zinc-900 z-10 md:hidden"
-                        >
-                          <X className="w-5 h-5" />
-                        </button>
-                        <iframe 
-                          src={`${selectedNode.sourceUrl}#page=${selectedNode.pageNumber}`}
-                          className="w-full h-full border-none"
-                          title="Document Viewer"
-                        />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
               </motion.div>
             )}
